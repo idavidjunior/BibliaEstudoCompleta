@@ -112,6 +112,10 @@ public class ThemeManager {
         return prefs.getInt(BibliaApplication.KEY_SCROLL_MODE, 0);
     }
 
+    public void setScrollMode(int mode) {
+        prefs.edit().putInt(BibliaApplication.KEY_SCROLL_MODE, mode).apply();
+    }
+
     public int getMargins() {
         return prefs.getInt(BibliaApplication.KEY_MARGINS, 16);
     }
