@@ -12,10 +12,16 @@ import android.widget.Toast;
 
 import com.biblia.estudo.R;
 import com.biblia.estudo.app.BibliaApplication;
+import com.biblia.estudo.ui.library.NavMap;
+import com.biblia.estudo.ui.library.NavMapService;
+import com.biblia.estudo.ui.library.NavGateway;
+
 
 public class SplashActivity extends Activity {
 
     private ProgressBar progressBar;
+    private NavMap navMap;
+
     private TextView statusText;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
 
@@ -24,6 +30,14 @@ public class SplashActivity extends Activity {
         super.onCreate(savedInstanceState);
         setTheme(android.R.style.Theme_Material_NoActionBar);
         setContentView(R.layout.activity_splash);
+        navMap = new NavMap(this);
+        NavMapService.get(this).registerMap("com.biblia.estudo.ui.library", navMap);
+        NavMapService.get(this).setCurrentNavMap(navMap);
+        if (!navMap.isMapped()) {
+            // Primeira vez: mapeamento manual dos elementos navegaveis
+            navMap.register("ir_para_home", "None", "android.content.Intent", "Abrir tela inicial", HomeActivity, "SplashActivity");
+            navMap.setMapped(true);
+        }
 
         progressBar = findViewById(R.id.splashProgress);
         statusText = findViewById(R.id.splashStatus);

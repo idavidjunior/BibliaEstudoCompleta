@@ -11,23 +11,19 @@ import sys
 import time
 import os
 
-ADB_PATHS = [
-    r"C:\Users\David Jr\AppData\Local\Android\Sdk\platform-tools\adb.exe",
-    "adb",
-]
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "runtime_python"))
+from adb_locator import locate_adb  # noqa: E402  (caminho unico do adb)
+
 APK_PATH = os.path.join(os.path.dirname(__file__), "..", "bin", "BibliaEstudoCompleta.apk")
 PACKAGE = "com.biblia.estudo"
 TIMEOUT = 15
 
 def find_adb():
-    for p in ADB_PATHS:
-        try:
-            r = subprocess.run([p, "version"], capture_output=True, timeout=5)
-            if r.returncode == 0:
-                return p
-        except:
-            continue
-    return None
+    """Localiza o adb.exe usando o localizador unico do ecossistema."""
+    try:
+        return str(locate_adb())
+    except FileNotFoundError:
+        return None
 
 def run_adb(adb, args, timeout=TIMEOUT, retries=3):
     for attempt in range(retries):
